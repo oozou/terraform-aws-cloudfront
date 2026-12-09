@@ -11,7 +11,7 @@ module "waf" {
   ip_rate_based_rule     = var.waf_ip_rate_based_rule
   is_enable_default_rule = var.is_enable_waf_default_rule
 
-  ip_set               = var.waf_ip_set
+  ip_set                     = var.waf_ip_set
   custom_rules               = var.waf_custom_rules
   custom_response_body       = var.waf_custom_response_body
   rule_group_reference_rules = var.waf_rule_group_reference_rules
