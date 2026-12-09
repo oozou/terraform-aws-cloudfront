@@ -272,6 +272,18 @@ variable "waf_custom_rules" {
   default     = []
 }
 
+variable "waf_rule_group_reference_rules" {
+  description = "Rules that attach an existing rule group to the web ACL by ARN. See rule_group_reference_rules in terraform-aws-waf for the structure"
+  type        = any
+  default     = []
+}
+
+variable "waf_regex_pattern_set_rules" {
+  description = "Rules that match a request component against existing regex pattern sets by ARN. See regex_pattern_set_rules in terraform-aws-waf for the structure"
+  type        = any
+  default     = []
+}
+
 variable "waf_ip_set" {
   description = <<EOL
   To create IP set ex.

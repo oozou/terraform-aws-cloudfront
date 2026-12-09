@@ -1,7 +1,7 @@
 module "waf" {
-  source  = "oozou/waf/aws"
-  version = "1.3.1"
-  count   = var.is_enable_waf ? 1 : 0
+  # v1.3.1 plus rule_group_reference_rules / regex_pattern_set_rules (branch release, not on the registry)
+  source = "git@github.com:oozou/terraform-aws-waf.git?ref=release/v1.3.1-regex-and-rule-group"
+  count  = var.is_enable_waf ? 1 : 0
 
   name                   = var.name
   prefix                 = var.prefix
@@ -12,8 +12,10 @@ module "waf" {
   is_enable_default_rule = var.is_enable_waf_default_rule
 
   ip_set               = var.waf_ip_set
-  custom_rules         = var.waf_custom_rules
-  custom_response_body = var.waf_custom_response_body
+  custom_rules               = var.waf_custom_rules
+  custom_response_body       = var.waf_custom_response_body
+  rule_group_reference_rules = var.waf_rule_group_reference_rules
+  regex_pattern_set_rules    = var.waf_regex_pattern_set_rules
 
   managed_rules                    = var.waf_managed_rules
   default_action                   = var.waf_default_action

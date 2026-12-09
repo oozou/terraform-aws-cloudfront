@@ -2,6 +2,14 @@
 
 All notable changes to this module will be documented in this file.
 
+## [release/v1.3.2-waf-regex-and-rule-group] - 2026-12-09
+
+Branch release on top of v1.3.2 (not published to the registry). Both inputs default to empty, so existing
+configurations plan with no changes.
+
+- Use terraform-aws-waf branch `release/v1.3.1-regex-and-rule-group`
+- Add vars `waf_rule_group_reference_rules` and `waf_regex_pattern_set_rules`, passed through to the WAF module
+
 ## [v1.3.2] - 2025-06-09
 
 - Add var `minimum_protocol_version` with default vaue `TLSv1.2_2021`
